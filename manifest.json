@@ -1,0 +1,16 @@
+{
+  "name": "Netherlands Timezone Override",
+  "description": "Принудительно устанавливает таймзону Europe/Amsterdam на всех вкладках.",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "permissions": ["debugger", "tabs", "webNavigation", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "NL Timezone On/Off"
+  }
+}
+

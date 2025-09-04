@@ -1,0 +1,47 @@
+Рабочее расширение для подмены таймзоны в Chrome на Амстердам
+
+1) Установка
+
+Создайте папку nl-timezone-override.
+
+Поместите в нее два файла: manifest.json и background.js из разделов выше.
+
+Откройте chrome://extensions, включите режим разработчика, нажмите Load unpacked и укажите эту папку.
+
+После установки нажмите кнопку расширения, чтобы включить режим, если понадобится.
+
+2) Проверка
+
+Откройте любую страницу, затем в консоли разработчика выполните:
+
+Intl.DateTimeFormat().resolvedOptions().timeZone
+
+
+Должно вернуть Europe/Amsterdam.
+
+Проверьте также смещение времени:
+
+new Date().toString()
+
+
+Осенью и зимой будет GMT+0100, весной и летом GMT+0200. На 4 сентября 2025 это CEST, то есть +02:00.
+
+3) Ограничения и примечания
+
+Нельзя менять таймзону на страницах типа chrome:// и в Интернете-магазине Chrome. Это ограничение платформы.
+
+На некоторых сайтах может появляться уведомление, что вкладка отлаживается. Это штатное поведение при использовании chrome.debugger.
+
+Режим действует глобально для всех вкладок, кроме ограниченных страниц.
+
+Если нужна отдельная настройка для инкогнито, включите доступ в настройках расширения для инкогнито и повторите проверку.
+
+4) Если потребуется тонкая настройка
+
+Можно заменить DEFAULT_TZ на любую IANA-таймзону, например Europe/Berlin или UTC.
+
+Можно добавить простую страницу настроек и выбирать таймзону из списка, сохраняя ее в chrome.storage.local.timezoneId. Логика уже поддерживает это поле.
+
+
+
+Working extension for timezone subtens in Chrome to Amsterdam 1) Installation Create nl-timezone-override folder. Put two files in it: manifest.json and background.js from the sections above. Open chrome://extensions, turn on developer mode, click Load unpacked and specify this folder. After installation, press the extension button to enable the mode if necessary. 2) Check Open any page, then in the developer console run: Intl.DateTimeFormat().resolvedOptions().timeZone Should return Europe/Amsterdam. Also check the time offset: new Date().toString() In autumn and winter it will be GMT+0100, in spring and summer it will be GMT+0200. As of September 4, 2025, it's CEST, that is, +02:00. 3) Restrictions and notes You cannot change the time zone on pages like chrome:// and in the Chrome online store. This is a platform limitation. Some sites may notify you that the tab is being debused. This is a standard behavior when using chrome.debugger. The mode is valid globally for all tabs except for limited pages. If you need a separate setting for incognito, enable access in the incognito extension settings and retest. 4) If fine-tuning is required, you can replace DEFAULT_TZ with any IANA time zone, such as Europe/Berlin or UTC. You can add a simple settings page and select a time zone from the list by saving it in chrome.storage.local.timezoneId. Logic already supports this field.
