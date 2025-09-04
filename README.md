@@ -4,7 +4,7 @@
 
 Создайте папку nl-timezone-override.
 
-Поместите в нее два файла: manifest.json и background.js из разделов выше.
+Поместите в нее два файла: manifest.json и background.js.
 
 Откройте chrome://extensions, включите режим разработчика, нажмите Load unpacked и укажите эту папку.
 
